@@ -1,0 +1,34 @@
+# Secrets & local runtime state (NEVER commit)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/local_data/
+*.json.key
+*firebase-adminsdk*.json
+google-services.json
+GoogleService-Info.plist
+key.properties
+*.jks
+*.keystore
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Flutter / Dart / Android / Web build artifacts
+frontend/build/
+frontend/.dart_tool/
+frontend/.flutter-plugins-dependencies
+frontend/android/.gradle/
+frontend/android/local.properties
+frontend/android/app/build/
+*.iml
+.DS_Store
+Thumbs.db
