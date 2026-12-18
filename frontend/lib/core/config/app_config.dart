@@ -20,7 +20,12 @@ class AppConfig {
       return _envApiUrl;
     }
     if (kIsWeb) {
-      return 'http://localhost:8000';
+      // On local dev web server (:3000) call backend on :8000; in unified Cloud Run
+      // deployments, call the same origin directly so zero CORS config is needed.
+      if (Uri.base.port == 3000) {
+        return 'http://localhost:8000';
+      }
+      return Uri.base.origin;
     }
     if (defaultTargetPlatform == TargetPlatform.android) {
       // Android emulator maps host loopback to 10.0.2.2; physical devices can

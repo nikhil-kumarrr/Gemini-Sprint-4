@@ -3,7 +3,9 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PORT=8080 \
-    ML_REFERENCE_DIR=/app/ml-reference
+    ML_REFERENCE_DIR=/app/ml-reference \
+    SERVE_WEB_UI=true \
+    STATIC_WEB_DIR=/app/web
 
 WORKDIR /app
 
@@ -11,6 +13,7 @@ COPY backend/requirements.txt /app/backend/requirements.txt
 RUN pip install --no-cache-dir -r /app/backend/requirements.txt
 
 COPY backend /app/backend
+COPY frontend/build/web /app/web
 COPY ml-reference/src /app/ml-reference/src
 COPY ml-reference/models /app/ml-reference/models
 COPY ml-reference/data /app/ml-reference/data

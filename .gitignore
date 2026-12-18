@@ -22,8 +22,9 @@ venv/
 .coverage
 htmlcov/
 
-# Flutter / Dart / Android / Web build artifacts
-frontend/build/
+# Flutter / Dart / Android / Web build artifacts (keep frontend/build/web for unified deploy)
+frontend/build/*
+!frontend/build/web/
 frontend/.dart_tool/
 frontend/.flutter-plugins-dependencies
 frontend/android/.gradle/

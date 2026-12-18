@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import logging
+import os
 import time
 from collections import defaultdict, deque
+from pathlib import Path
 
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.config import get_settings
 from app.routers import assistant, health, history, ml, profile, scans
@@ -71,3 +74,19 @@ app.include_router(scans.router)
 app.include_router(assistant.router)
 app.include_router(history.router)
 app.include_router(profile.router)
+
+# Serve built Flutter Web UI when SERVE_WEB_UI=true (unified Cloud Run deployment)
+_static_web_dir = Path(
+    os.environ.get(
+        "STATIC_WEB_DIR",
+        str(Path(__file__).resolve().parent.parent.parent / "frontend" / "build" / "web"),
+    )
+)
+if os.environ.get("SERVE_WEB_UI", "false").lower() == "true" and (_static_web_dir / "index.html").exists():
+    app.mount("/", StaticFiles(directory=str(_static_web_dir), html=True), name="web-ui")
+
+    @app.exception_handler(404)
+    async def spa_fallback_handler(request: Request, exc):  # noqa: ARG001
+        if request.url.path.startswith(("/api/", "/docs", "/redoc", "/openapi.json", "/health", "/ready")):
+            return JSONResponse(status_code=404, content={"detail": "Not Found"})
+        return FileResponse(str(_static_web_dir / "index.html"))
