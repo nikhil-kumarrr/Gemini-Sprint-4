@@ -1,6 +1,6 @@
 # FraudShield AI
 
-**Detect Smarter. Explain Better. Transact Safer.**  
+**Detect Smarter. Explain Better. Transact Safer.**   
 Developed by **Nikhil Kumar** (MCA, IIT Patna · Data Science Trainer) for **Google Gemini Idea Sprints — Finance Finals**.
 
 ## Architecture
