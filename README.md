@@ -2,7 +2,7 @@
 
 **Detect Smarter. Explain Better. Transact Safer.**   
 Developed by **Nikhil Kumar** (MCA, IIT Patna · Data Science Trainer) for **Google Gemini Idea Sprints — Finance Finals**.
-
+ 
 ## Architecture
 
 - **Frontend (`frontend/`)**: Flutter (Web + Android, `com.nikhilkumar.fraudshieldai`) with Material 3, Riverpod, GoRouter, Dio, `mobile_scanner` QR decoding, `fl_chart`, `pdf`/`printing`, `share_plus`, `flutter_tts`, `local_auth`, and native Android `ACTION_SEND` Share Intent handling (`MainActivity.kt`).
