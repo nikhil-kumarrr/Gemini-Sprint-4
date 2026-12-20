@@ -9,7 +9,7 @@ Developed by **Nikhil Kumar** (MCA, IIT Patna · Data Science Trainer) for **Goo
 - **Backend (`backend/`)**: FastAPI REST API (`/api/v1/*`) with Pydantic v2 schemas, rate limiting, sensitive-data redaction, ReportLab PDF generation, Google Gen AI SDK (`google-genai`, `gemini-4-hydrogen`), Firebase Admin SDK / Firestore persistence + isolated local dev fallback, and automated `pytest` + `ruff` checks.
 - **Preserved ML Engine (`ml-reference/`)**: Intact integration of [nikhil-kumarrr/Credit-Card-Fraud-Detection](https://github.com/nikhil-kumarrr/Credit-Card-Fraud-Detection) (`FraudPredictor`, ULB 284,807-row dataset, `V1-V28` + `Time` + `Amount`), plus an independent holdout threshold evaluation module (`backend/app/threshold_eval.py`).
 - **Firebase (`firebase/`)**: Firestore security rules (`firestore.rules`), composite indexes (`firestore.indexes.json`), and local emulator config (`firebase.json`).
-- **Deployment (`deploy/`)**: Cloud Run `Dockerfile` and `deploy_cloudrun.ps1`.
+- **Deployment (`deploy/`)**: Cloud Run `Dockerfile` and `deploy_cloudrun.ps1`. 
 
 ## Localhost Quick Start (Windows PowerShell)
 
