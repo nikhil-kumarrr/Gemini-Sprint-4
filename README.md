@@ -10,7 +10,7 @@ Developed by **Nikhil Kumar** (MCA, IIT Patna · Data Science Trainer) for **Goo
 - **Preserved ML Engine (`ml-reference/`)**: Intact integration of [nikhil-kumarrr/Credit-Card-Fraud-Detection](https://github.com/nikhil-kumarrr/Credit-Card-Fraud-Detection) (`FraudPredictor`, ULB 284,807-row dataset, `V1-V28` + `Time` + `Amount`), plus an independent holdout threshold evaluation module (`backend/app/threshold_eval.py`).
 - **Firebase (`firebase/`)**: Firestore security rules (`firestore.rules`), composite indexes (`firestore.indexes.json`), and local emulator config (`firebase.json`).
 - **Deployment (`deploy/`)**: Cloud Run `Dockerfile` and `deploy_cloudrun.ps1`. 
-
+ 
 ## Localhost Quick Start (Windows PowerShell)
 
 1. Run setup once:
